@@ -37,7 +37,7 @@ git merge preview
 git push origin main
 ```
 
-The included `.github/workflows/pages.yml` deploys the repository root to GitHub Pages when `main` is updated.
+GitHub Pages is configured to publish the repository root from the `main` branch. Pushes to `main` update the public production site automatically.
 
 ## Before publishing
 
