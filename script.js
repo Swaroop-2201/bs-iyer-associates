@@ -22,7 +22,7 @@ function injectSharedLayout() {
       <header class="header" id="header">
         <div class="container header__inner">
           <a class="brand" href="${base}index.html#landing" aria-label="B. S. Iyer & Associates home">
-            <img class="brand__logo" src="${base}assets/logo.svg" alt="">
+            <img class="brand__logo" src="${base}assets/bsi-circle-logo.png" alt="">
             <span><strong>B. S. Iyer &amp; Associates</strong><small>Advocates &amp; Legal Consultants</small></span>
           </a>
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -86,7 +86,7 @@ function injectSharedLayout() {
     footer.innerHTML = `
       <footer class="footer">
         <div class="container footer__grid">
-          <div class="brand brand--footer"><img class="brand__logo" src="${base}assets/logo.svg" alt=""><span><strong>B. S. Iyer &amp; Associates</strong><small>Advocates &amp; Legal Consultants</small></span></div>
+          <div class="brand brand--footer"><img class="brand__logo" src="${base}assets/bsi-circle-logo.png" alt=""><span><strong>B. S. Iyer &amp; Associates</strong><small>Advocates &amp; Legal Consultants</small></span></div>
           <div><h3>Quick Links</h3><a href="${base}index.html#firm">The Firm</a><a href="${base}practice-areas.html">Expertise</a><a href="${base}index.html#partners">Partners</a></div>
           <div><h3>Contact</h3><a href="tel:+919922109963">+91 99221 09963</a><a href="https://wa.me/919922109963" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:bsiyerassociates@gmail.com">bsiyerassociates@gmail.com</a></div>
           <div><h3>Office Addresses</h3><p>108, Amit Court Building, Shivajinagar, Pune</p><p>D-403, Dream House Society, 4th Floor, Purnanagar, Chinchwad, Pune - 411019</p></div>
@@ -104,7 +104,7 @@ function injectSharedLayout() {
     disclaimer.setAttribute("aria-labelledby", "disclaimer-title");
     disclaimer.innerHTML = `
       <div class="disclaimer__panel">
-        <img class="disclaimer__logo" src="${base}assets/logo.svg" alt="B. S. Iyer &amp; Associates">
+        <img class="disclaimer__logo" src="${base}assets/bsi-square-logo.png" alt="B. S. Iyer &amp; Associates">
         <p class="eyebrow">Important Notice</p>
         <h2 id="disclaimer-title">Legal Website Disclaimer</h2>
         <div class="disclaimer__copy">
@@ -119,6 +119,35 @@ function injectSharedLayout() {
 }
 
 injectSharedLayout();
+
+const revealTargets = document.querySelectorAll(
+  ".intro__grid, .values, .section-heading, .services, .experience__grid, .partner-grid, " +
+  ".jurisdictions__inner, .contact__grid, .detail-grid, .practice-preview"
+);
+
+revealTargets.forEach((element) => element.classList.add("reveal"));
+
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  revealTargets.forEach((element) => revealObserver.observe(element));
+} else {
+  revealTargets.forEach((element) => element.classList.add("is-visible"));
+}
+
+const header = document.getElementById("header");
+if (header) {
+  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+}
 
 const disclaimer = document.getElementById("disclaimer");
 const acceptButton = document.getElementById("accept-disclaimer");
