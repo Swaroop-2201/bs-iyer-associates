@@ -10,6 +10,11 @@ const mailIcon = `
     <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/>
   </svg>`;
 
+const phoneIcon = `
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1-.24 11.36 11.36 0 0 0 3.56.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.56 1 1 0 0 1-.24 1l-2.21 2.23Z"/>
+  </svg>`;
+
 function injectSharedLayout() {
   const header = document.getElementById("site-header");
   if (header) {
@@ -23,7 +28,7 @@ function injectSharedLayout() {
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
           <nav class="nav" id="main-nav" aria-label="Main navigation">
             <a href="${base}index.html#firm">The Firm</a>
-            <a href="${base}index.html#expertise">Expertise</a>
+            <a href="${base}practice-areas.html">Expertise</a>
             <a href="${base}index.html#experience">Experience</a>
             <a href="${base}index.html#partners">Partners</a>
             <a href="${base}index.html#offices">Offices</a>
@@ -54,8 +59,12 @@ function injectSharedLayout() {
                 <div class="contact-direct__text"><span>Call / WhatsApp</span><a href="https://wa.me/919922109963" target="_blank" rel="noopener">+91 99221 09963</a></div>
               </div>
               <div class="contact-direct">
-                <a class="contact-direct__icon" href="mailto:bsiyerassociates@gmail.com" aria-label="Email B. S. Iyer & Associates">${mailIcon}</a>
-                <div class="contact-direct__text"><span>Email</span><a href="mailto:bsiyerassociates@gmail.com">bsiyerassociates@gmail.com</a></div>
+                <a class="contact-direct__icon" href="tel:+919922109963" aria-label="Call B. S. Iyer & Associates">${phoneIcon}</a>
+                <div class="contact-direct__text"><span>Phone</span><a href="tel:+919922109963">+91 99221 09963</a></div>
+              </div>
+              <div class="contact-direct">
+                <a class="contact-direct__icon" href="mailto:bsiyerassociates@gamil.com" aria-label="Email B. S. Iyer & Associates">${mailIcon}</a>
+                <div class="contact-direct__text"><span>Email</span><a href="mailto:bsiyerassociates@gamil.com">bsiyerassociates@gamil.com</a></div>
               </div>
             </div>
             <form class="enquiry" id="enquiry-form">
@@ -78,8 +87,8 @@ function injectSharedLayout() {
       <footer class="footer">
         <div class="container footer__grid">
           <div class="brand brand--footer"><img class="brand__logo" src="${base}assets/logo.svg" alt=""><span><strong>B. S. Iyer &amp; Associates</strong><small>Advocates &amp; Legal Consultants</small></span></div>
-          <div><h3>Quick Links</h3><a href="${base}index.html#firm">The Firm</a><a href="${base}index.html#expertise">Expertise</a><a href="${base}index.html#partners">Partners</a></div>
-          <div><h3>Contact</h3><a href="tel:+919922109963">+91 99221 09963</a><a href="https://wa.me/919922109963" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:bsiyerassociates@gmail.com">bsiyerassociates@gmail.com</a></div>
+          <div><h3>Quick Links</h3><a href="${base}index.html#firm">The Firm</a><a href="${base}practice-areas.html">Expertise</a><a href="${base}index.html#partners">Partners</a></div>
+          <div><h3>Contact</h3><a href="tel:+919922109963">+91 99221 09963</a><a href="https://wa.me/919922109963" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:bsiyerassociates@gamil.com">bsiyerassociates@gamil.com</a></div>
           <div><h3>Office Addresses</h3><p>108, Amit Court Building, Shivajinagar, Pune</p><p>D-403, Dream House Society, 4th Floor, Purnanagar, Chinchwad, Pune - 411019</p></div>
         </div>
         <div class="container footer__bottom"><p>© <span id="year"></span> B. S. Iyer &amp; Associates. All rights reserved.</p><p class="footer__credit">Made with <span aria-label="love">❤</span> by EDITH Infographics</p><button type="button" class="footer__disclaimer" id="open-disclaimer">Legal Disclaimer</button></div>
